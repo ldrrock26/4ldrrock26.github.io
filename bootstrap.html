@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Mario Hub | Bootstrap</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cssstyle.css" />
+
+    <style>
+        .bootstrap-theme .banner-box {
+            background: linear-gradient(135deg, var(--mario-red), var(--mario-green));
+        }
+
+        .bootstrap-box {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bootstrap-badge {
+            display: inline-block;
+            background: var(--mario-yellow);
+            color: var(--mario-dark);
+            font-weight: 900;
+            border-radius: 999px;
+            padding: 0.35rem 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .mario-bootstrap-carousel {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        .bootstrap-slide {
+            min-height: 420px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 2rem 4rem;
+            color: white;
+        }
+
+        .bootstrap-slide.red-slide {
+            background: linear-gradient(135deg, var(--mario-red), #ff6b5f);
+        }
+
+        .bootstrap-slide.blue-slide {
+            background: linear-gradient(135deg, var(--mario-blue), #5aa0ff);
+        }
+
+        .bootstrap-slide.green-slide {
+            background: linear-gradient(135deg, var(--mario-green), #78d65f);
+        }
+
+        .slide-symbol {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--mario-red);
+            display: grid;
+            place-items: center;
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 0 auto 1rem;
+            border: 6px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+        }
+
+        .bootstrap-slide h3 {
+            font-size: clamp(1.7rem, 3vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 0.6rem;
+        }
+
+        .bootstrap-slide p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-weight: 700;
+        }
+
+        .accordion-button {
+            font-weight: 800;
+            color: var(--mario-dark);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #fff4c4;
+            color: var(--mario-dark);
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, var(--mario-red), var(--mario-blue));
+            color: white;
+        }
+
+        .mission-card {
+            border: 0;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .mission-card .card-header {
+            background: var(--mario-yellow);
+            color: var(--mario-dark);
+            font-weight: 900;
+        }
+
+        @media (max-width: 700px) {
+            .bootstrap-slide {
+                min-height: 470px;
+                padding: 2rem 2.5rem;
+            }
+
+            .slide-symbol {
+                width: 115px;
+                height: 115px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="bootstrap-theme">
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">M</span>
+                <span>Super Mario Hub</span>
+            </a>
+
+            <button class="nav-toggle" aria-label="Open navigation">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="htmlpage2.html">Characters</a></li>
+                <li><a href="htmlpage3.html">Resources</a></li>
+                <li><a href="materialize.html">Materialize</a></li>
+                <li><a href="bootstrap.html" class="active">Bootstrap</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="banner-box reveal">
+                <h1>Mario Bootstrap Interactions</h1>
+                <p>
+                    This page demonstrates Bootstrap JavaScript components with the theme of the website.
+                    The interactions include a carousel, an accordion, and a modal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <section class="bootstrap-box reveal">
+                <span class="bootstrap-badge">Interaction 1: Bootstrap Carousel</span>
+                <h2 class="section-title">Mario Power-Up Carousel</h2>
+                <p class="section-subtitle">
+                    Use the arrows or the small indicators to move between Mario-themed power-up slides.
+                </p>
+
+                <div id="marioPowerCarousel" class="carousel slide mario-bootstrap-carousel" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#marioPowerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#marioPowerCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#marioPowerCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="bootstrap-slide red-slide">
+                                <div>
+                                    <div class="slide-symbol">🍄</div>
+                                    <h3>Super Mushroom</h3>
+                                    <p>
+                                        A Super Mushroom. One of Mario most iconic items. It helps him grow larger and stronger.
+                                        Making him able to break blocks and destory enemies quicker.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="bootstrap-slide blue-slide">
+                                <div>
+                                    <div class="slide-symbol">🌼</div>
+                                    <h3>Fire Flower</h3>
+                                    <p>
+                                        The Fire Flower item is used to shoot fire balls at your enemies
+                                        to be able to take them out from a range distants.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="bootstrap-slide green-slide">
+                                <div>
+                                    <div class="slide-symbol">⭐</div>
+                                    <h3>Super Star</h3>
+                                    <p>
+                                        The Super Star gives mario invinciblity for a short duration. This
+                                        makes mario invincible to any enemies that he comes across.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#marioPowerCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#marioPowerCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="bootstrap-box reveal">
+                <span class="bootstrap-badge">Interaction 2: Bootstrap Accordion</span>
+                <h2 class="section-title">Mario Information Accordion</h2>
+                <p class="section-subtitle">
+                    Click each section to open and close information about Mario.
+                </p>
+
+                <div class="accordion" id="marioAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Platforming Worlds
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#marioAccordion">
+                            <div class="accordion-body">
+                                Mario levels are usually built around movement, jumping, timing, enemies, coins,
+                                and paths that encourage the player to keep exploring and moving foward.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Characters and Enemies
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#marioAccordion">
+                            <div class="accordion-body">
+                                Mario, Luigi, Peach, Yoshi, Bowser, and many other characters help make the franchise
+                                feel unqine, fun, and much more interactive compared to other 2d platform games.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Power-Ups and Interaction
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#marioAccordion">
+                            <div class="accordion-body">
+                                Power-ups are what define Super Mario. It creates a unqine scenario where the player can 
+                                use these items to change the way they play.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bootstrap-box reveal">
+                <span class="bootstrap-badge">Interaction 3: Bootstrap Modal</span>
+                <h2 class="section-title">Mario Mission Modal</h2>
+                <p class="section-subtitle">
+                    Click the button to open a pop-up mission card that feels almost like a Mario level objective.
+                </p>
+
+                <div class="card mission-card">
+                    <div class="card-header">
+                        Mushroom Kingdom Mission
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Ready to start the level?</h3>
+                        <button type="button" class="btn btn-danger fw-bold rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#missionModal">
+                            Open Mission Briefing
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal fade" id="missionModal" tabindex="-1" aria-labelledby="missionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="missionModalLabel">Mario Mission Briefing</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Your mission is to explore the page, try the carousel, open the accordion sections,
+                        and use the modal to see how Bootstrap can make a Mario website more interactive.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success rounded-pill" data-bs-dismiss="modal">Start Level</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Super Mario Hub | Bootstrap Page</p>
+            <p>Made by Luke Rudd</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
